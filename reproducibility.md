@@ -14,7 +14,6 @@ The current repository is a maintained cleaned implementation rather than a byte
 
 Final cleanup included:
 
-- separating previous-attempt variables from the current Cypher in the History construction logic;
 - preventing evaluation-only runs from creating new Question nodes through `init_question()`;
 - adding reproducible `ErrorType → FixRule` initialization;
 - normalizing output paths/naming and experiment notebooks;
