@@ -13,7 +13,7 @@ Long-term experience is stored in a dedicated Neo4j graph.
 ```
 
 | Node | Main role |
-|---|---|
+|------|-----------|
 | `Question` | Natural-language question; successful questions may store an embedding |
 | `Attempt` | Generated/corrected Cypher attempt |
 | `CypherError` | Validation/database error plus error/trajectory embeddings |
@@ -33,24 +33,10 @@ which idempotently creates and validates the predefined `ErrorType → FixRule` 
 
 The current implementation contains 15 mappings across syntax, schema, and property validator categories.
 
-It also preserves a warning for the historical legacy identifier:
-
-```text
-WrongDirectionPathAndVariableLengthWarning
-```
-
-while the final implementation uses:
-
-```text
-WrongDirectionPath&VariableLengthPathWarning
-```
-
-## Vector representations
-
 Embeddings use `sentence-transformers/all-MiniLM-L6-v2` with 384 dimensions and cosine similarity.
 
 | Representation | Index |
-|---|---|
+|----------------|-------|
 | `Question.embedding` | `question_embeddings` |
 | `CypherError.error_embedding` | `error_vector_embeddings` |
 | `CypherError.trajectory_embedding` | `trajectory_vector_embeddings` |
