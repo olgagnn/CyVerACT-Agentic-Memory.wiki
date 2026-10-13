@@ -1,54 +1,43 @@
 # Reproducibility
 
-This page records implementation details that matter when interpreting or reproducing the experiments.
+The repository contains both **archived thesis results** and a **current cleaned implementation** for new runs. These are related, but not identical historical source snapshots.
 
 ## Historical ablation runs
 
-The seven configurations were executed as manually configured source variants rather than runtime feature flags. The relevant Generator/Corrector memory calls were enabled or disabled before each run.
+The seven reported configurations were originally executed with **manually enabled or disabled** Generator/Corrector memory mechanisms. Configuration names were output identifiers, not runtime switches. The stored experimental `.xlsx` files are the record of those completed runs; they have not been regenerated solely because the runner was updated.
 
-Saved raw/evaluated outputs are therefore the archival record of those completed runs.
+## Current implementation
 
-## Current cleaned source
+The current `cypher_generator.py` and `cypher_corrector.py` accept runtime flags for Generator Helper, History, Trajectory Retrieval, and FixRules. Both `get_main_workflow_results.ipynb` and `run_reproducible_workflow.ipynb` pass those flags through LangGraph `configurable` settings.
 
-The current repository is a maintained cleaned implementation rather than a byte-for-byte snapshot of every historical run.
+Cleanup also included preventing evaluation queries from calling `init_question()` when `save_to_memory=False`, adding repeatable ErrorType/FixRule initialization, and separating population from evaluation. Historical results remain unchanged.
 
-Final cleanup included:
+The general notebook supports a single query, custom Excel datasets, Movies and MultiDB experiments, `single_db`/`per_row` target connections, and resume of partially completed runs. Unlike the original experiment runner, it uses a separate output root:
 
-- preventing evaluation-only runs from creating new Question nodes through `init_question()`;
-- adding reproducible `ErrorType → FixRule` initialization;
-- normalizing output paths/naming and experiment notebooks;
-- deriving filtered/full-schema figure categories from the recorded workflow path.
+```text
+Outputs_Evaluation/Reproduction_Runs/
+```
 
-Stored experimental outputs are preserved rather than silently rewritten. The cleaned main runner also uses the corrected Movies dataset path (`Movies_DB_Datasets/`) and a default `MEMORY_ALL_IN` output label that matches the currently integrated source. The label itself remains naming metadata rather than a runtime feature switch.
+Results and `.pkl` checkpoints are saved incrementally. Resume loads an existing result Excel for the same `RUN_ID`, skips completed rows, and can append new rows when `MAX_QUERIES` is increased or set to `None`. A changed dataset prefix requires a new `RUN_ID`. In `per_row` mode, the result Excel retains the dataset's connection columns, consistent with the original experiment files.
 
-## Evaluation-memory separation
+## Memory isolation
 
-Memory-population queries are processed separately.
-
-Current evaluation runs use:
+Population queries are handled separately from evaluation queries. Evaluation passes:
 
 ```python
 save_to_memory=False
 ```
 
-so evaluation questions are not added to long-term memory.
+This prevents new long-term experience from being recorded during evaluation. For independent ablations, the **starting memory state** must be managed consistently; changing `CONFIGURATION` does not itself reset the memory database. The baseline does not require memory population.
 
-## Movies split limitation
+## Dataset overlap and limitations
 
-The Movies memory and evaluation subsets are distinct dataset rows, but two natural-language question strings occur in both subsets as different source records with different reference Cypher queries.
+**Movies:** The memory and evaluation subsets contain separate benchmark rows, but two natural-language question strings appear in both subsets with different reference Cypher queries. This is an evaluation limitation.
 
-## MultiDB split
+**MultiDB:** There is no exact overlap on `(database_name, question)` between the supplied population and evaluation datasets.
 
-The MultiDB memory and evaluation files have no exact overlap on:
+Vector indexes and FixRules can be initialized from source, but the saved historical memory contents, target Neo4j datasets, and LLM provider behavior also affect reproduction. A current run should not be assumed to match archived metrics exactly without a comparable environment and memory snapshot.
 
-```text
-(database_name, question)
-```
+## Output notes
 
-## Generated checkpoints
-
-Temporary `.pkl` resume/checkpoint artifacts under experiment `temp/` folders are generated locally when needed but are ignored by Git. Final result `.xlsx` files and the cleaned source/notebooks remain the reproducibility artifacts committed to the repository.
-
-## Large outputs
-
-Very large query-result sets require care when evaluating Pass@1 and Jaccard. Arbitrary truncation is not equivalent to comparing the complete execution results.
+Generated `.pkl` checkpoints are local resume artifacts; final `.xlsx` results are organized by configuration. Large result sets should not be arbitrarily truncated when calculating Pass@1 or output Jaccard. Review `.xlsx` files that contain per-row Neo4j credentials before publication.
