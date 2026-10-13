@@ -1,31 +1,29 @@
 # Agentic Memory for CyVerACT
 
-This wiki documents the memory-enhanced extension of **CyVerACT**, developed for the NTUA/ECE diploma thesis:
+**Diploma thesis — Olga Giannouchou**\
+School of Electrical and Computer Engineering, National Technical University of Athens (NTUA), 2026.
 
-> **Διαχείριση μνήμης σε συνομιλιακούς AI πράκτορες για την υποστήριξη ερωτημάτων πάνω σε γράφους γνώσης.**
+**Thesis title:** _Διαχείριση μνήμης σε συνομιλιακούς AI πράκτορες για την υποστήριξη ερωτημάτων πάνω σε γράφους γνώσης._
 
-The project studies whether a Text-to-Cypher agent can reuse experience from earlier executions. The extension stores successful solutions, failed Cypher attempts, validation errors, and correction trajectories in a dedicated Neo4j memory graph and selectively retrieves them during later runs.
+This project studies how earlier Text-to-Cypher executions can be reused to guide query generation and error correction. It extends the original CyVerACT workflow rather than replacing its validation-and-correction pipeline.
 
-## Main idea
+## Approach
 
-The original CyVerACT flow is retained:
+CyVerACT generates Cypher, validates it with CyVer, and attempts corrections when errors occur. The thesis implementation adds:
 
-```text
-Schema Filtering → Cypher Generator → CyVer Evaluator
-                                  ↘
-                         Cypher Corrector / Executor
-```
+- **Generator Helper:** retrieves a similar previously resolved question and its successful Cypher before generation.
+- **History:** passes earlier failed attempts from the current execution to the Corrector, with repeated error patterns compressed.
+- **Trajectory Retrieval:** retrieves related historical failures and correction trajectories from a dedicated Neo4j memory graph.
+- **FixRules:** predefined repair principles associated with CyVer error types.
 
-The thesis extension adds three memory mechanisms:
+The mechanisms can be enabled through seven runtime configurations in the current experiment notebooks. The thesis evaluates them on the **Movies dataset (100 evaluation questions)** and a **five-database extension (500 evaluation questions)**. Previously completed experimental results are retained separately from the current reproducibility runners.
 
-1. **Generator Helper** — retrieves a semantically similar resolved question and successful Cypher before initial generation.
-2. **History** — supplies failed attempts from the current execution to the Cypher Corrector.
-3. **Trajectory Retrieval** — retrieves related historical failures and successful correction trajectories from long-term memory.
+## Documentation
 
-Predefined **FixRules** provide correction guidance for known CyVer error types.
+- [Workflow architecture](architecture) and [memory architecture](memory-architecture)
+- [Retrieval mechanisms](retrieval-mechanisms) and [experimental configurations](experimental-configurations)
+- [Datasets](datasets), [Movies experiment](movies-experiment), and [multi-database extension](multi-database-extension)
+- [**Running the experiments**](running-the-experiments) — notebooks, environment, single-query, custom datasets, and dataset experiments
+- [Evaluation metrics](evaluation), [repository structure](repository-structure), and [reproducibility notes](reproducibility)
 
-## Experiments
-
-The primary experiment uses the Neo4j Movies graph with three LLMs and seven configurations. A second 500-query benchmark evaluates the same mechanisms across five heterogeneous Neo4j schemas.
-
-The current repository contains the cleaned integrated implementation. Archived output files preserve the completed experimental runs.
+The implementation is under `CyVerACT/extended_workflow/`. Original CyVerACT research code and exploratory material remain in the repository.
