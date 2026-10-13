@@ -1,6 +1,6 @@
 ### Agentic Memory for CyVerACT
 
-- [Home](home)
+- [Home](Home)
 - [Workflow Architecture](architecture)
 - [Memory Architecture](memory-architecture)
 - [Retrieval Mechanisms](retrieval-mechanisms)
@@ -8,7 +8,7 @@
 - [Datasets](datasets)
 - [Movies Thesis Experiment](movies-experiment)
 - [Multi-Database Extension](multi-database-extension)
-- [Running the Experiments](running-the-experiments)
+- [Running and Reproducing Experiments](running-the-experiments)
 - [Evaluation Metrics](evaluation)
 - [Repository Structure](repository-structure)
 - [Framework Exploration](framework-exploration)
