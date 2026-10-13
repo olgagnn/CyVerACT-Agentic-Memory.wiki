@@ -1,12 +1,12 @@
 # Repository Structure
 
-The thesis work builds on the original CyVerACT repository. The main thesis implementation is under:
+The thesis builds on the original CyVerACT repository. The memory-enhanced implementation and experiment notebooks are located under:
 
 ```text
 CyVerACT/extended_workflow/
 ```
 
-Key structure:
+## Key files
 
 ```text
 extended_workflow/
@@ -16,42 +16,41 @@ extended_workflow/
 ├── Configuration/
 ├── Edges/
 ├── Nodes/
+│   ├── cypher_generator.py
+│   └── cypher_corrector.py
 ├── Cognee_Graphiti_Memory/
 ├── Movies_DB_Datasets/
 ├── Multi_DBs_Datasets/
 ├── Outputs_Evaluation/
 │   ├── Movies_Experiment/
-│   └── MultiDB_Experiment/
+│   ├── MultiDB_Experiment/
+│   └── Reproduction_Runs/         # created by the general runner
 ├── Movies_Experiment_Metrics/
 ├── MultiDB_Experiment_Metrics/
 ├── Figures/
-│   ├── Movies_Dataset/
-│   └── MultiDB_Dataset/
+├── graph.py
 ├── init_memory_graph.py
 ├── init_vectors.py
-├── graph.py
 ├── dataset_creation.ipynb
 ├── get_main_workflow_results.ipynb
+├── run_reproducible_workflow.ipynb
 ├── get_metrics_diagrams_moviesdb.ipynb
 ├── get_metrics_diagrams_multidbs.ipynb
 └── get_workflow_results_TEST.ipynb
 ```
 
-## Recommended entry points
+The tree highlights relevant paths rather than every file in the original framework. `Reproduction_Runs/` is generated during execution and need not be committed as a source directory.
+
+## Entry points
 
 | File | Role |
-|---|---|
+|------|------|
+| `run_reproducible_workflow.ipynb` | Single query, custom Excel, Movies and MultiDB; configuration switches and incremental resume |
+| `get_main_workflow_results.ipynb` | Original experiment layout and output naming; current runtime configuration flags |
 | `init_memory_graph.py` | Initialize predefined ErrorType/FixRule mappings |
-| `init_vectors.py` | Create vector indexes |
+| `init_vectors.py` | Create the Neo4j vector indexes |
 | `dataset_creation.ipynb` | Dataset preparation |
-| `get_main_workflow_results.ipynb` | Main experiment runner |
-| `get_metrics_diagrams_moviesdb.ipynb` | Movies evaluation/figures |
-| `get_metrics_diagrams_multidbs.ipynb` | MultiDB evaluation/figures |
+| `get_metrics_diagrams_moviesdb.ipynb` | Movies metrics and diagrams |
+| `get_metrics_diagrams_multidbs.ipynb` | MultiDB metrics and diagrams |
 
-## Historical material
-
-The repository intentionally preserves original CyVerACT files and earlier testing notebooks.
-
-`get_workflow_results_TEST.ipynb` contains exploratory/testing work and earlier workflow code. It is not the recommended final experiment runner.
-
-`Cognee_Graphiti_Memory/` contains exploratory external-memory prototypes rather than the final custom Neo4j memory implementation.
+The exploratory `get_workflow_results_TEST.ipynb` notebook and `Cognee_Graphiti_Memory/` prototypes are retained for historical context and are not the recommended reproducibility entry points.
