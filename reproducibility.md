@@ -40,4 +40,4 @@ Vector indexes and FixRules can be initialized from source, but the saved histor
 
 ## Output notes
 
-Generated `.pkl` checkpoints are local resume artifacts; final `.xlsx` results are organized by configuration. Large result sets should not be arbitrarily truncated when calculating Pass@1 or output Jaccard. Review `.xlsx` files that contain per-row Neo4j credentials before publication.
+Generated `.pkl` checkpoints are local resume artifacts; final `.xlsx` results are organized by configuration. 
