@@ -35,5 +35,3 @@ Figures:
 ```text
 Figures/MultiDB_Dataset/
 ```
-
-The experiment is kept separate in the documentation so that its results can be reviewed independently before being incorporated into the final thesis narrative.
