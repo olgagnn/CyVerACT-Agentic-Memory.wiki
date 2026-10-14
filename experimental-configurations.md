@@ -27,7 +27,7 @@ use_trajectory
 use_fix_rules
 ```
 
-The flags are passed through the LangGraph `configurable` dictionary to the Generator and Corrector. Selecting a different configuration now changes the enabled mechanisms **without editing their source code**. This has been checked in functional smoke tests, but it does not retroactively change or regenerate the archived experimental results.
+The flags are passed through the LangGraph `configurable` dictionary to the Generator and Corrector. Selecting a different configuration now changes the enabled mechanisms **without editing their source code**. This has been checked by testing, but it does not retroactively change or regenerate the archived experimental results.
 
 The workflow retains the experimental limits of **5 filtered-schema attempts**, **10 total attempts**, and **LangGraph recursion limit 50**.
 
